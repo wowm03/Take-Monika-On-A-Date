@@ -1,15 +1,11 @@
 #The Park Date
 
-init python:
-    import webbrowser
-
 label park:
     $HKBHideButtons()
     stop music
     play music "Submods/DateMonikaSubmod/music/Morning-Ambience.mp3"
     hide black
     scene park
-    $ bench = True
     pause 0.75
     $ is_sitting = False
     show monika 3a_tmoad at t11
@@ -382,24 +378,11 @@ label park_leave:
                                     "{b}{i}Leave{/i}{/b}":
                                                          jump park_leave
 
-                                    "{i}Check bench{/i}" if bench:
-                                                                 $ bench = False
-                                                                 "{i}The bench seems to have something on it.{/i}"
-                                                                 "{i}A..{w=1} tape?{/i}"
-                                                                 "{i}There is a tape on the bench.{/i}"
-                                                                 "{i}Do you want to play the tape{/i}{nw}"
-                                                                 menu:
-                                                                     "{i}Do you want to play the tape?{/i}{fast}"
-
-                                                                     "Yes.":
-                                                                           scene black
-                                                                           pause 2
-                                                                           $ webbrowser.open("https://www.youtube.com/watch?v=ujN99M7z8k4")
-                                                                           pause 1
+                                    "{i}Bench{/i}":
+                                                  "{i}Just an ordinary bench.{/i}" 
+                                                  menu:
+                                                      "{b}{i}Leave{/i}{/b}":
                                                                            jump park_leave
-
-                                                                     "No.":
-                                                                          jump park_leave
 
         "{b}{i}The forest{/i}{/b}":
                                   scene forest with wipeleft_scene
@@ -447,24 +430,14 @@ label forest_continue:
         "{b}{i}Continue{/i}{/b}":
                                 pass
 
-        "{i}Check bench{/i}" if bench:
-                  $ bench = False
-                  "{i}The bench seems to have something on it.{/i}"
-                  "{i}A..{w=1} tape?{/i}"
-                  "{i}There is a tape on the bench.{/i}"
-                  "{i}Do you want to play the tape{/i}{nw}"
-                  menu:
-                      "{i}Do you want to play the tape?{/i}{fast}"
+         "{i}Bench{/i}":
+                       "{i}Just an ordinary bench.{/i}" 
+                       menu:
+                           "{b}{i}Continue{/i}{/b}:
+                                                  pass
 
-                      "Yes.":
-                            scene black
-                            pause 2
-                            $ webbrowser.open("https://www.youtube.com/watch?v=w_9wueKiSv4")
-                            pause 1
-                            jump park_leave
-
-                      "No.":
-                           pass
+                           "{b}{i}Leave{/i}{/b}":
+                                                jump park_leave
 
         "{b}{i}Leave{/i}{b}":
                             jump park_leave
@@ -478,24 +451,11 @@ label forest_continue:
         "{b}{i}Leave{/i}{/b}":
                              jump park_leave
 
-        "{i}Check bench{/i}" if bench:
-                  $ bench = False
-                  "{i}The bench seems to have something on it.{/i}"
-                  "{i}A..{w=1} tape?{/i}"
-                  "{i}There is a tape on the bench.{/i}"
-                  "{i}Do you want to play the tape{/i}{nw}"
-                  menu:
-                      "{i}Do you want to play the tape?{/i}{fast}"
-
-                      "Yes.":
-                            scene black
-                            pause 2
-                            $ webbrowser.open("https://www.youtube.com/watch?v=ujN99M7z8k4")
-                            pause 1
-                            jump park_leave
-
-                      "No.":
-                           jump park_leave
+        "{i}Bench{/i}":
+                      "{i}Just an ordinary bench.{/i}" 
+                      menu:
+                          "{b}{i}Leave{/i}{/b}":
+                                               jump park_leave
 
 label park_stay:
     scene park3 with wipeleft_scene
